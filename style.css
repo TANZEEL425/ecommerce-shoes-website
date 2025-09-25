@@ -1,4 +1,4 @@
-* {
+ * {
   margin: 0;
   padding: 0;
   list-style: none;
@@ -6,10 +6,13 @@
 
 }
 
+html, body {
+  width: 100%;
+  overflow-x: hidden; /* ✅ Prevent horizontal scroll */
+}
 body{
   background: #fff;
 }
-/* Navigation Styling */
  
 .nav {
   width: 100%;
@@ -24,15 +27,7 @@ body{
   width: 150px; 
 }
 
-/* .connect button {
-  padding: 15px;
-  border-radius: 15px;
-  color: black;
-  border: none;
-  background: var(--button-color-);
-  font-size: 15px;
-  font-weight: bold;
-} */
+
 
 #menu-toggle {
   font-size: 28px;
@@ -99,11 +94,13 @@ body{
 }
 
 .menu-logo-img {
-  width: 120px;
+  width: 100%;
   height: auto;
 }
 
-.section_hero{
+
+
+ .section_hero{
   background-repeat: no-repeat;
   background-size: cover;
   background-position: left;
@@ -113,39 +110,41 @@ body{
   align-items: center;
 }
 .hero-container{
-  width: 30%;
+  width: 25%;
   height: 45vh;
   margin-left: 150px;
   display: flex;
   flex-direction: column;
   gap: 15px;
   font-family: Arial, Helvetica, sans-serif;
+  color: #000;
 }
 .hero-container span{
-  font-size: 40px;
-}
-.hero-container h2{
-  font-size: 35px;
-}
-.hero-container p{
-  font-weight: 500;
-  font-size: 17px;
-}
-
-.hero-btn button{
-   padding: 10px 9px;
+  font-size: 45px;
+  color: #000; 
+ }
+ .hero-container p{
+  font-size: 20px;
+ }
+  .hero-btn button { 
+   padding: 10px 18px;
   font-size: 16px;
   color: #fff;
   border: none;
-  margin-top: 5px;
-  background:rgb(241, 119, 74);
-  cursor: pointer;
+  background: rgb(241, 119, 74);
   border-radius: 5px;
+  cursor: pointer;
+  margin: 0 auto;
 }
+
+.hero-btn button i {
+  padding-left: 8px;
+}
+
 .hero-btn button i{
   padding: 5px;
-}
-/* product section */
+}   
+
 .product-container {
   margin-top: 50px;
   display: flex;
@@ -215,8 +214,6 @@ body{
 .product-main{
   display: flex;
   flex-direction: row;
- /* margin-left: 90px;   */
- /* gap: 140px; */
  margin-top: 20px;
  width: 90%;
  height: 10vh;
@@ -346,7 +343,6 @@ font-size: 24px;
 .image-container h5{
   font-size: 18px;
 }
-/* service section */
 #service{
   margin-top: 240px;
 }
@@ -377,7 +373,6 @@ font-size: 24px;
   display: flex;
   justify-content: space-around;
 }
-/* insta-section */
 .insta-images{
   margin-top: 70px;
   display: flex;
@@ -406,16 +401,15 @@ font-size: 24px;
   background: #dad8d8;
   padding-top: 10px;
 }
-/* footer section */
 .logo-imge{
   width: 80px;
 }
 .footer-content{
-  width: 85%;
+  width: 100%;
   height: 50vh;
   background: #eeecec;
   display: flex;
-  justify-content: space-around;
+  gap: 140px;
 }
 .content-div{
   font-family: Arial, Helvetica, sans-serif;
@@ -465,7 +459,50 @@ font-size: 24px;
   font-family: Arial, Helvetica, sans-serif;
  border: none;
 }
-/* mobile device */
+/* Navbar by default */
+.menu {
+  display: flex;
+  gap: 30px;
+  font-size: 20px;
+  font-family: Arial, Helvetica, sans-serif;
+  font-weight: 700;
+  margin-left: 150px;
+}
+
+/* Mobile view */
+@media (max-width: 768px) {
+  .menu {
+    position: fixed;
+    top: 0;
+    left: -100%; /* hide initially */
+    width: 220px;
+    height: 100vh;
+    flex-direction: column;
+    background: white;
+    gap: 25px;
+    padding: 60px 20px;
+    margin-left: 0;
+    transition: left 0.3s ease-in-out;
+    z-index: 999; /* keep above */
+  }
+
+  .menu.show {
+    left: 0; /* show menu */
+  }
+
+  #menu-toggle {
+    display: block;
+    font-size: 24px;
+    cursor: pointer;
+  }
+
+  .close-btn {
+    font-size: 28px;
+    color: #f1774a;
+    cursor: pointer;
+  }
+}
+
 @media (max-width: 480px) {
   .nav {
     flex-direction: row;
@@ -568,8 +605,10 @@ font-size: 24px;
   .social-icons {
     justify-content: center;
   }
+  .footer-content{
+    width: 100%;
+  }
 }
-/* Tablet device */
 
 @media (max-width:768px){ 
  .nav {
@@ -662,8 +701,6 @@ font-size: 24px;
 .hero-container h2{
   font-size: 30px;
 }
-/* product section */
-
 .product-container{
   display: flex;
   flex-wrap: wrap;
@@ -731,10 +768,10 @@ font-size: 24px;
 }
 .gap{
   text-align: center;
-}
-}
 
-@media (min-width: 1025px) {
+}
+}
+ @media (min-width: 1025px) {
   .hero-container {
     width: 35%;
     height: 50vh;
@@ -780,5 +817,8 @@ font-size: 24px;
     flex-direction: row;
     height: auto;
     padding: 50px 100px;
+    width: 100%;
   }
-}
+} 
+
+ 

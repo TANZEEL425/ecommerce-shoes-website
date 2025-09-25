@@ -1,34 +1,20 @@
-//  const menuToggle = document.getElementById("menu-toggle");
-// const menu = document.getElementById("menu");
-
-// menuToggle.addEventListener("click", () => {
-//   menu.classList.add("show");
-// });
-
-// function closeSidebar() {
-//   menu.classList.remove("show");
-// }
-// const menu = document.querySelector(".menu");
-// const toggleBtn = document.getElementById("menu-toggle");
-// const closeBtn = document.querySelector(".close-btn i");
-
-// toggleBtn.addEventListener("click", () => {
-//   menu.classList.add("show");
-// });
-
-// closeBtn.addEventListener("click", () => {
-//   menu.classList.remove("show");
-// });
-
-
 const toggleBtn = document.getElementById("menu-toggle");
 const closeBtn = document.querySelector(".close-btn");
 const menu = document.querySelector(".menu");
 
+// Open/close toggle
 toggleBtn.addEventListener("click", () => {
-  menu.classList.add("show");
+  menu.classList.toggle("show");
 });
 
+// Close button
 closeBtn.addEventListener("click", () => {
   menu.classList.remove("show");
+});
+
+// Close menu when clicking a link
+document.querySelectorAll(".menu li a").forEach(link => {
+  link.addEventListener("click", () => {
+    menu.classList.remove("show");
+  });
 });
